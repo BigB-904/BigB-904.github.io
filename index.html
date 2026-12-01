@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='10' r='5' fill='%230a6a8a'/%3E%3Ccircle cx='23' cy='10' r='5' fill='%23bd5b24'/%3E%3Ccircle cx='16' cy='23' r='5' fill='%236450b4'/%3E%3C/svg%3E">
+<meta property="og:title" content="BigB-904 Portfolio">
+<meta property="og:description" content="Parallel graph algorithms, operating-system games, classical machine learning, Android and web apps.">
+<meta property="og:image" content="https://bigb-904.github.io/img/chrono-rift.png">
+<meta property="og:url" content="https://bigb-904.github.io/">
+<title>BigB-904 Portfolio</title>
+<meta name="description" content="Projects by BigB-904: parallel graph algorithms, operating-system games, classical machine learning, Android and web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one left-aligned column (68rem). Hero = statement | live SCC graph.
+   Featured project gets a two-column spread; the rest sit in even two-up grids. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --fg: #131822;
+  --muted: #586273;
+  --line: #dde3ec;
+  --accent: #0a6a8a;
+  --accent-soft: #e1eff4;
+  --scc1: #0a6a8a;
+  --scc2: #bd5b24;
+  --scc3: #6450b4;
+  --scc4: #2c8655;
+  --edge: #b6c0ce;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --surface: #141a23; --fg: #e6eaf1; --muted: #97a2b3; --line: #253041;
+    --accent: #52b8da; --accent-soft: #122f3a;
+    --scc1: #52b8da; --scc2: #e8895a; --scc3: #a897f2; --scc4: #5fc68d; --edge: #3a4659;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --surface: #141a23; --fg: #e6eaf1; --muted: #97a2b3; --line: #253041;
+  --accent: #52b8da; --accent-soft: #122f3a;
+  --scc1: #52b8da; --scc2: #e8895a; --scc3: #a897f2; --scc4: #5fc68d; --edge: #3a4659;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 68rem; margin: 0 auto; display: grid; gap: 4.5rem; padding-block: 3rem 2.5rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; }
+.eyebrow { font: 500 .78rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.stack { font: 400 .82rem/1.5 var(--mono); color: var(--muted); }
+.section { display: grid; gap: 1.5rem; }
+.section-head { display: grid; gap: .5rem; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.hero-text { display: grid; gap: 1.25rem; min-width: 0; }
+.hero h1 { font-size: clamp(3rem, 2rem + 5vw, 5.4rem); font-weight: 700; letter-spacing: -.02em; }
+.lead { font-size: 1.15rem; color: var(--fg); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1rem; border-radius: 6px;
+  font: 500 .95rem/1 var(--body); text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--surface);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn:hover { border-color: var(--accent); }
+.graph { margin: 0; display: grid; gap: .6rem; min-width: 0; }
+.graph canvas { width: 100%; aspect-ratio: 4 / 3; max-width: 100%; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.graph figcaption { font: 400 .8rem/1.5 var(--mono); color: var(--muted); }
+.legend { display: inline-flex; gap: .9rem; flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; vertical-align: 0; border: 2px solid currentColor; }
+.legend .fw { color: var(--accent); }
+.legend .bw { color: var(--scc2); }
+
+/* Featured */
+.featured { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.featured-text { display: grid; gap: 1rem; min-width: 0; }
+.paper { font-style: italic; color: var(--muted); }
+.backends { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+.backends table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.backends th, .backends td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.backends tr:last-child td { border-bottom: 0; }
+.backends th { font: 500 .74rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.backends td:first-child { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+.tag-new { font: 500 .7rem/1 var(--mono); color: var(--accent); background: var(--accent-soft); padding: .2rem .4rem; border-radius: 4px; margin-left: .35rem; }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem; display: grid; gap: .8rem; align-content: start; min-width: 0; }
+.card.shot { padding: 0; overflow: hidden; }
+.card.shot .card-body { padding: 0 1.4rem 1.4rem; display: grid; gap: .8rem; }
+.card img { width: 100%; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--line); }
+.card .more { font-weight: 500; font-size: .95rem; }
+.card ul { color: var(--fg); font-size: .95rem; }
+
+/* Smaller work + skills */
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.mini { list-style: none; padding: 0; display: grid; gap: .85rem; }
+.mini li { display: grid; gap: .1rem; }
+.mini a { font-weight: 600; text-decoration: none; }
+.mini a:hover { text-decoration: underline; }
+.mini span { color: var(--muted); font-size: .93rem; }
+.skills { display: grid; gap: .9rem; }
+.skill-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.skill-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips span { font: 400 .85rem/1 var(--mono); padding: .4rem .55rem; border-radius: 5px; background: var(--accent-soft); color: var(--fg); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .wrap { gap: 3.25rem; padding-block: 2rem 2rem; }
+  .hero, .featured, .grid, .lists { grid-template-columns: minmax(0, 1fr); }
+  .skill-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Base reset (the artifact viewer used to provide this) */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Computer science student</p>
+      <h1>BigB-904</h1>
+      <p class="lead">I build software from the operating system up: parallel graph algorithms that run on CPUs, clusters and GPUs, multi-process programs on POSIX IPC, classical machine learning, and games.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/BigB-904" target="_blank" rel="noopener">GitHub profile</a>
+        <a class="btn" href="#psc">Featured project</a>
+      </div>
+    </div>
+    <figure class="graph">
+      <canvas id="scc" aria-label="Animated directed graph whose strongly connected components are found one at a time"></canvas>
+      <figcaption>
+        Strongly connected components, found one at a time by forward and backward reachability from a pivot: the method psc runs in parallel.
+        <span class="legend"><span class="fw">forward</span><span class="bw">backward</span></span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <section class="featured" id="psc" aria-labelledby="psc-title">
+    <div class="featured-text">
+      <p class="eyebrow">Featured · parallel computing</p>
+      <h2 id="psc-title">Parallel Strongly Connected Components</h2>
+      <p class="paper">Extends the SIGMOD 2023 paper "Parallel Strong Connectivity Based on Faster Reachability".</p>
+      <ul>
+        <li><strong>Adaptive granularity.</strong> The paper fixes the task size at τ = 512. psc picks τ at run time from the frontier size, the graph's edge-to-vertex ratio and the thread count, which the paper lists as future work.</li>
+        <li><strong>Three new backends</strong> beyond the original ParlayLib scheduler, so the same algorithm runs on a laptop, a cluster or a GPU.</li>
+      </ul>
+      <p class="stack">C++ · OpenMP · MPI · OpenCL · ParlayLib</p>
+      <a class="more" href="https://github.com/BigB-904/psc" target="_blank" rel="noopener">Code on GitHub</a>
+    </div>
+    <div class="backends">
+      <table>
+        <thead><tr><th>Backend</th><th>Runs on</th></tr></thead>
+        <tbody>
+          <tr><td>ParlayLib</td><td>Shared-memory CPU (the paper's original)</td></tr>
+          <tr><td>OpenMP<span class="tag-new">added</span></td><td>Shared-memory CPU, standard toolchain</td></tr>
+          <tr><td>MPI<span class="tag-new">added</span></td><td>Several machines in a cluster</td></tr>
+          <tr><td>OpenCL<span class="tag-new">added</span></td><td>GPUs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="games-title">
+    <div class="section-head">
+      <p class="eyebrow">Games built on systems ideas</p>
+      <h2 id="games-title">Operating systems and data structures, played</h2>
+    </div>
+    <div class="grid">
+      <article class="card shot">
+        <img src="img/chrono-rift.png" alt="Chrono Rift battle screen: four player units facing two enemies, with the artifact panel and action log" width="1100" height="800" loading="lazy">
+        <div class="card-body">
+          <h3>Chrono Rift</h3>
+          <p class="stack">C++17 · SFML · POSIX IPC</p>
+          <p>Turn-based tactical RPG where three processes share one game state through POSIX shared memory.</p>
+          <ul>
+            <li>Process-shared semaphores, one pthread per unit, and signals as abilities: SIGSTOP freezes the AI process, SIGALRM ends the freeze.</li>
+            <li>A monitor thread detects deadlocks over artifacts and breaks them; weapons need contiguous inventory slots.</li>
+          </ul>
+          <a class="more" href="https://github.com/BigB-904/chrono-rift" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+      <article class="card shot">
+        <img src="img/zombie-warfare.png" alt="Zombie Warfare mid-game: captured blue land on the left, a yellow trail in progress and four zombies in the infected zone" width="720" height="490" loading="lazy">
+        <div class="card-body">
+          <h3>Zombie Warfare</h3>
+          <p class="stack">C++17 · SFML · data structures</p>
+          <p>Territory-capture arcade game for one or two players: seal off the infected zone before a zombie reaches your trail.</p>
+          <ul>
+            <li>An AVL tree stores the themes; a recursive flood fill captures every area the zombies can't reach.</li>
+            <li>Accounts, saved games and a top-5 leaderboard in files, with 60 unit-test checks on the rules.</li>
+          </ul>
+          <a class="more" href="https://github.com/BigB-904/zombie-warfare" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="section-head">
+      <p class="eyebrow">Machine learning, apps and more</p>
+      <h2 id="more-title">Other projects</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>RACE Reading Comprehension</h3>
+        <p class="stack">Python · scikit-learn · Streamlit</p>
+        <p>Checks answers, writes distractors and gives graduated hints for English exam passages, with classical ML only.</p>
+        <ul>
+          <li>Logistic regression, a calibrated SVM and a soft-voting ensemble, plus Naive Bayes, a random forest and K-Means.</li>
+          <li>Split by article to avoid leakage; every model is scored against a baseline on held-out questions.</li>
+        </ul>
+        <a class="more" href="https://github.com/BigB-904/race-rc-system" target="_blank" rel="noopener">Code on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>Kinnect</h3>
+        <p class="stack">Kotlin · Android SDK · Material Components</p>
+        <p>Android social app with a feed, posts and comments, stories, chats, voice calls, friends, a marketplace and notifications.</p>
+        <ul>
+          <li>UI flows covered by Espresso tests.</li>
+        </ul>
+        <a class="more" href="https://github.com/BigB-904/kinnect" target="_blank" rel="noopener">Code on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>ResellerZ</h3>
+        <p class="stack">Node.js · Express · SQL Server</p>
+        <p>Business app for resellers: products, inventory, purchases, sales, suppliers, customers, invoices and a dashboard.</p>
+        <ul>
+          <li>REST API behind JWT login, with a plain HTML, CSS and JavaScript front end.</li>
+        </ul>
+        <a class="more" href="https://github.com/BigB-904/ResellerZ" target="_blank" rel="noopener">Code on GitHub</a>
+      </article>
+      <article class="card">
+        <h3>Course Management System</h3>
+        <p class="stack">C++17 · team project</p>
+        <p>Console learning platform with admin, instructor and student roles: courses, assignments, quizzes, certificates and study groups.</p>
+        <ul>
+          <li>Abstract base class, public and private inheritance, composition, aggregation and operator overloading; runs clean under AddressSanitizer.</li>
+        </ul>
+        <a class="more" href="https://github.com/BigB-904/course-management-system-cpp" target="_blank" rel="noopener">Code on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="lists" aria-label="Smaller projects">
+    <div class="section">
+      <div class="section-head">
+        <p class="eyebrow">Terminal games in C++</p>
+        <h3>No libraries, unit-tested rules</h3>
+      </div>
+      <ul class="mini">
+        <li><a href="https://github.com/BigB-904/glowworm-cpp" target="_blank" rel="noopener">Glowworm</a><span>Real-time arcade game with a BFS autopilot and flood-fill dead-end checks</span></li>
+        <li><a href="https://github.com/BigB-904/ember-depths-cpp" target="_blank" rel="noopener">Ember Depths</a><span>Dungeon crawler with procedural levels and Bresenham line of sight</span></li>
+        <li><a href="https://github.com/BigB-904/vault-cracker-cpp" target="_blank" rel="noopener">Vault Cracker</a><span>Minimax solver that cracks any 4-digit code in 7 guesses or fewer</span></li>
+        <li><a href="https://github.com/BigB-904/blackjack-cpp" target="_blank" rel="noopener">Twenty-One</a><span>Blackjack with a strategy coach checked over 200,000 simulated hands</span></li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="section-head">
+        <p class="eyebrow">CS foundations</p>
+        <h3>Every concept as a runnable program</h3>
+      </div>
+      <ul class="mini">
+        <li><a href="https://github.com/BigB-904/programming-fundamentals-cpp" target="_blank" rel="noopener">Programming fundamentals</a><span>Variables to pointers, recursion, files and sorting, ending with Tic-Tac-Toe</span></li>
+        <li><a href="https://github.com/BigB-904/object-oriented-programming-cpp" target="_blank" rel="noopener">Object-oriented programming</a><span>Four pillars, Rule of Five, templates, smart pointers and design patterns</span></li>
+        <li><a href="https://github.com/BigB-904/operating-systems-c" target="_blank" rel="noopener">Operating systems</a><span>fork/exec, IPC, threads, scheduling and page replacement, ending with a Unix shell</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-title">
+    <div class="section-head">
+      <p class="eyebrow">Toolbox</p>
+      <h2 id="skills-title">Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="skill-row"><p class="eyebrow">Languages</p><div class="chips"><span>C</span><span>C++17</span><span>Python</span><span>Kotlin</span><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Systems and parallel</p><div class="chips"><span>Linux</span><span>POSIX IPC</span><span>pthreads</span><span>signals</span><span>OpenMP</span><span>MPI</span><span>OpenCL</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Machine learning</p><div class="chips"><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>NLTK</span><span>Streamlit</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Web and mobile</p><div class="chips"><span>Node.js</span><span>Express</span><span>SQL Server</span><span>JWT</span><span>Android SDK</span><span>Espresso</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Tools</p><div class="chips"><span>Git</span><span>Make</span><span>CMake</span><span>SFML</span><span>pytest</span><span>AddressSanitizer</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>All code on <a href="https://github.com/BigB-904" target="_blank" rel="noopener">github.com/BigB-904</a></span>
+    <span>Updated December 2026</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("scc");
+  const ctx = canvas.getContext("2d");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // A fixed graph: four strongly connected clusters joined by one-way edges
+  const clusters = [
+    { cx: 0.2, cy: 0.3, n: 5 }, { cx: 0.72, cy: 0.24, n: 6 },
+    { cx: 0.28, cy: 0.76, n: 6 }, { cx: 0.78, cy: 0.74, n: 5 },
+  ];
+  const nodes = [], edges = [];
+  clusters.forEach((c, ci) => {
+    const start = nodes.length;
+    for (let i = 0; i < c.n; i++) {
+      const a = (i / c.n) * Math.PI * 2 + ci * 0.7;
+      nodes.push({ x: c.cx + Math.cos(a) * 0.12, y: c.cy + Math.sin(a) * 0.12, c: ci });
+    }
+    for (let i = 0; i < c.n; i++) edges.push([start + i, start + ((i + 1) % c.n)]);   // a cycle makes the cluster strongly connected
+    edges.push([start, start + 2], [start + 3, start + 1]);
+  });
+  const first = clusters.map((_, i) => clusters.slice(0, i).reduce((s, c) => s + c.n, 0));
+  edges.push([first[0] + 1, first[1] + 3], [first[0] + 4, first[2] + 1], [first[1] + 5, first[3] + 0],
+             [first[2] + 3, first[3] + 2], [first[1] + 4, first[2] + 0]);
+
+  const out = nodes.map(() => []), inn = nodes.map(() => []);
+  edges.forEach(([a, b]) => { out[a].push(b); inn[b].push(a); });
+
+  function bfsLevels(src, adj, alive) {
+    const level = new Map([[src, 0]]), queue = [src];
+    while (queue.length) {
+      const v = queue.shift();
+      for (const w of adj[v]) if (alive.has(w) && !level.has(w)) { level.set(w, level.get(v) + 1); queue.push(w); }
+    }
+    return level;
+  }
+
+  // Precompute the whole run: pick a pivot, sweep forward, sweep backward, keep the overlap as one component
+  const steps = [];
+  (function plan() {
+    const alive = new Set(nodes.map((_, i) => i));
+    const order = [0, 1, 2, 3];
+    for (const ci of order) {
+      const pivot = nodes.findIndex((n, i) => n.c === ci && alive.has(i));
+      const fw = bfsLevels(pivot, out, alive), bw = bfsLevels(pivot, inn, alive);
+      const scc = [...fw.keys()].filter(v => bw.has(v));
+      steps.push({ pivot, fw, bw, scc, color: ci });
+      scc.forEach(v => alive.delete(v));
+    }
+  })();
+
+  let colors = {};
+  function readColors() {
+    const s = getComputedStyle(document.documentElement);
+    const v = name => s.getPropertyValue(name).trim();
+    colors = { edge: v("--edge"), fg: v("--fg"), muted: v("--muted"), surface: v("--surface"), fw: v("--accent"), bw: v("--scc2"),
+               scc: [v("--scc1"), v("--scc2"), v("--scc3"), v("--scc4")] };
+  }
+
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 480, h = canvas.clientHeight || 360;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h };
+  }
+  let dims = { w: 480, h: 360 };
+
+  function arrow(x1, y1, x2, y2, r) {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const ex = x2 - Math.cos(a) * (r + 2), ey = y2 - Math.sin(a) * (r + 2);
+    ctx.beginPath(); ctx.moveTo(x1 + Math.cos(a) * r, y1 + Math.sin(a) * r); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - Math.cos(a - 0.45) * 7, ey - Math.sin(a - 0.45) * 7);
+    ctx.lineTo(ex - Math.cos(a + 0.45) * 7, ey - Math.sin(a + 0.45) * 7);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // state.done = components already found; state.step / fwLevel / bwLevel = the sweep in progress
+  function draw(state) {
+    const { w, h } = dims;
+    const pad = 18, r = Math.max(7, Math.min(w, h) * 0.026);
+    const px = n => pad + n.x * (w - 2 * pad), py = n => pad + n.y * (h - 2 * pad);
+    ctx.clearRect(0, 0, w, h);
+    const owner = new Map();
+    state.done.forEach(s => s.scc.forEach(v => owner.set(v, s.color)));
+    const cur = state.step;
+
+    ctx.lineWidth = 1.4;
+    for (const [a, b] of edges) {
+      const inside = owner.has(a) && owner.get(a) === owner.get(b);
+      ctx.strokeStyle = ctx.fillStyle = inside ? colors.scc[owner.get(a)] : colors.edge;
+      arrow(px(nodes[a]), py(nodes[a]), px(nodes[b]), py(nodes[b]), r);
+    }
+    nodes.forEach((n, i) => {
+      const x = px(n), y = py(n);
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = owner.has(i) ? colors.scc[owner.get(i)] : colors.surface;
+      ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = owner.has(i) ? colors.scc[owner.get(i)] : colors.muted; ctx.stroke();
+      if (cur) {
+        const f = cur.fw.has(i) && cur.fw.get(i) <= state.fwLevel;
+        const b = cur.bw.has(i) && cur.bw.get(i) <= state.bwLevel;
+        if (f) { ctx.beginPath(); ctx.arc(x, y, r + 4, 0, Math.PI * 2); ctx.lineWidth = 2.2; ctx.strokeStyle = colors.fw; ctx.stroke(); }
+        if (b) { ctx.beginPath(); ctx.arc(x, y, r + 8, 0, Math.PI * 2); ctx.lineWidth = 2.2; ctx.strokeStyle = colors.bw; ctx.stroke(); }
+        if (i === cur.pivot) { ctx.beginPath(); ctx.arc(x, y, r * 0.38, 0, Math.PI * 2); ctx.fillStyle = colors.fg; ctx.fill(); }
+      }
+    });
+    ctx.fillStyle = colors.muted;
+    ctx.font = "500 12px " + getComputedStyle(document.documentElement).getPropertyValue("--mono");
+    ctx.fillText(state.done.length + " of " + steps.length + " components found", pad, h - 8);
+  }
+
+  // Timeline: each component takes forward levels, then backward levels, then a pause
+  const TICK = 520;
+  const frames = [];
+  steps.forEach((s, k) => {
+    const done = steps.slice(0, k);
+    const fMax = Math.max(...s.fw.values()), bMax = Math.max(...s.bw.values());
+    for (let l = 0; l <= fMax; l++) frames.push({ done, step: s, fwLevel: l, bwLevel: -1 });
+    for (let l = 0; l <= bMax; l++) frames.push({ done, step: s, fwLevel: fMax, bwLevel: l });
+    frames.push({ done: steps.slice(0, k + 1), step: null });
+  });
+  const finalFrame = { done: steps, step: null };
+  for (let i = 0; i < 4; i++) frames.push(finalFrame);
+
+  let index = 0, timer = null;
+  function render() { draw(reduce.matches ? finalFrame : frames[index]); }
+  function start() {
+    clearInterval(timer);
+    if (reduce.matches) { render(); return; }
+    timer = setInterval(() => { index = (index + 1) % frames.length; render(); }, TICK);
+  }
+
+  readColors();
+  dims = size();
+  index = frames.length - 1;          // the first frame shows the finished result
+  render();
+  index = 0;
+  start();
+
+  window.addEventListener("resize", () => { dims = size(); render(); });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); render(); });
+  new MutationObserver(() => { readColors(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  reduce.addEventListener("change", start);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(timer); else start(); });
+})();
+</script>
+</body>
+</html>
