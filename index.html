@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='10' r='5' fill='%230a6a8a'/%3E%3Ccircle cx='23' cy='10' r='5' fill='%23bd5b24'/%3E%3Ccircle cx='16' cy='23' r='5' fill='%236450b4'/%3E%3C/svg%3E">
 <meta property="og:title" content="Muhammad Bilal Portfolio">
-<meta property="og:description" content="Parallel graph algorithms, operating-system games, classical machine learning, Android and web apps.">
+<meta property="og:description" content="Parallel graph algorithms, operating-system games, classical machine learning, Android, desktop and web apps.">
 <meta property="og:image" content="https://bigb-904.github.io/img/chrono-rift.png">
 <meta property="og:url" content="https://bigb-904.github.io/">
 <title>Muhammad Bilal Portfolio</title>
@@ -109,6 +109,9 @@ ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; }
 .card img { width: 100%; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--line); }
 .card .more { font-weight: 500; font-size: .95rem; }
 .card ul { color: var(--fg); font-size: .95rem; }
+.card.wide { grid-column: 1 / -1; padding: 0; overflow: hidden; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; }
+.card.wide img { aspect-ratio: auto; height: 100%; min-height: 15rem; border-bottom: 0; border-right: 1px solid var(--line); }
+.card.wide .card-body { padding: 1.4rem; display: grid; gap: .8rem; align-content: start; }
 
 /* Smaller work + skills */
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
@@ -128,6 +131,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
 @media (max-width: 760px) {
   .wrap { gap: 3.25rem; padding-block: 2rem 2rem; }
   .hero, .featured, .grid, .lists { grid-template-columns: minmax(0, 1fr); }
+  .card.wide { grid-template-columns: minmax(0, 1fr); }
+  .card.wide img { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
   .skill-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -229,6 +234,19 @@ img { max-width: 100%; height: auto; }
       <h2 id="more-title">Other projects</h2>
     </div>
     <div class="grid">
+      <article class="card wide">
+        <img src="img/trading-terminal.png" alt="Trading Terminal market monitor: a watch list with OGDC selected and its market depth by order and by price" width="1264" height="721" loading="lazy">
+        <div class="card-body">
+          <h3>Trading Terminal</h3>
+          <p class="stack">Java · JavaFX · Maven</p>
+          <p>Desktop brokerage terminal with seven screens on sample 2011 Pakistan Stock Exchange data, built for a Software Design and Architecture course.</p>
+          <ul>
+            <li>Partial-password login, a market monitor with ten-level market depth, portfolio watch, order history and cash withdrawals.</li>
+            <li>Model and views kept separate, filters on observable lists, withdrawals checked against the available balance, and unit tests for the logic.</li>
+          </ul>
+          <a class="more" href="https://github.com/BigB-904/trading-terminal-javafx" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
       <article class="card">
         <h3>RACE Reading Comprehension</h3>
         <p class="stack">Python · scikit-learn · Streamlit</p>
