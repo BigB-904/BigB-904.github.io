@@ -114,6 +114,8 @@ ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; }
 .card.wide .card-body { padding: 1.4rem; display: grid; gap: .8rem; align-content: start; }
 .card.wide.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .card.wide.flip img { order: 2; border-right: 0; border-left: 1px solid var(--line); }
+/* a card left alone on the last row takes the full width instead of leaving a gap */
+.grid > .card:not(.wide):last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* Smaller work + skills */
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
@@ -273,6 +275,16 @@ img { max-width: 100%; height: auto; }
         <a class="more" href="https://github.com/BigB-904/race-rc-system" target="_blank" rel="noopener">Code on GitHub</a>
       </article>
       <article class="card">
+        <h3>Taqseem</h3>
+        <p class="stack">Kotlin · Android · SQLite · PHP · MySQL</p>
+        <p>Offline-first Android app for aid distribution drives, in English and Urdu, built for a mobile development course.</p>
+        <ul>
+          <li>Volunteers register families and record photo-proof handouts with no signal; a background sync uploads everything once the phone is online.</li>
+          <li>Per-volunteer token blocks so offline phones never clash, server-side duplicate CNIC detection, and push announcements through Firebase.</li>
+        </ul>
+        <a class="more" href="https://github.com/BigB-904/taqseem" target="_blank" rel="noopener">Code on GitHub</a>
+      </article>
+      <article class="card">
         <h3>Kinnect</h3>
         <p class="stack">Kotlin · Android SDK · Material Components</p>
         <p>Android social app with a feed, posts and comments, stories, chats, voice calls, friends, a marketplace and notifications.</p>
@@ -334,11 +346,11 @@ img { max-width: 100%; height: auto; }
       <h2 id="skills-title">Skills</h2>
     </div>
     <div class="skills">
-      <div class="skill-row"><p class="eyebrow">Languages</p><div class="chips"><span>C</span><span>C++17</span><span>Java</span><span>Python</span><span>Kotlin</span><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Languages</p><div class="chips"><span>C</span><span>C++17</span><span>Java</span><span>Python</span><span>Kotlin</span><span>JavaScript</span><span>PHP</span><span>SQL</span><span>HTML/CSS</span></div></div>
       <div class="skill-row"><p class="eyebrow">Systems and parallel</p><div class="chips"><span>Linux</span><span>POSIX IPC</span><span>pthreads</span><span>signals</span><span>OpenMP</span><span>MPI</span><span>OpenCL</span></div></div>
       <div class="skill-row"><p class="eyebrow">Machine learning</p><div class="chips"><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>NLTK</span><span>Streamlit</span></div></div>
-      <div class="skill-row"><p class="eyebrow">Web and mobile</p><div class="chips"><span>Node.js</span><span>Express</span><span>JWT</span><span>Android SDK</span><span>Espresso</span></div></div>
-      <div class="skill-row"><p class="eyebrow">Databases</p><div class="chips"><span>SQL Server</span><span>Oracle</span><span>H2</span><span>JDBC</span><span>HikariCP</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Web and mobile</p><div class="chips"><span>Node.js</span><span>Express</span><span>JWT</span><span>Android SDK</span><span>Firebase</span><span>Espresso</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Databases</p><div class="chips"><span>SQL Server</span><span>MySQL</span><span>Oracle</span><span>H2</span><span>SQLite</span><span>JDBC</span><span>HikariCP</span></div></div>
       <div class="skill-row"><p class="eyebrow">Tools</p><div class="chips"><span>Git</span><span>Maven</span><span>Make</span><span>CMake</span><span>JavaFX</span><span>SFML</span><span>pytest</span><span>AddressSanitizer</span></div></div>
     </div>
   </section>
