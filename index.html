@@ -112,6 +112,8 @@ ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; }
 .card.wide { grid-column: 1 / -1; padding: 0; overflow: hidden; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; }
 .card.wide img { aspect-ratio: auto; height: 100%; min-height: 15rem; border-bottom: 0; border-right: 1px solid var(--line); }
 .card.wide .card-body { padding: 1.4rem; display: grid; gap: .8rem; align-content: start; }
+.card.wide.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.card.wide.flip img { order: 2; border-right: 0; border-left: 1px solid var(--line); }
 
 /* Smaller work + skills */
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
@@ -131,8 +133,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
 @media (max-width: 760px) {
   .wrap { gap: 3.25rem; padding-block: 2rem 2rem; }
   .hero, .featured, .grid, .lists { grid-template-columns: minmax(0, 1fr); }
-  .card.wide { grid-template-columns: minmax(0, 1fr); }
-  .card.wide img { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+  .card.wide, .card.wide.flip { grid-template-columns: minmax(0, 1fr); }
+  .card.wide img, .card.wide.flip img { order: 0; min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-left: 0; border-bottom: 1px solid var(--line); }
   .skill-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -247,6 +249,19 @@ img { max-width: 100%; height: auto; }
           <a class="more" href="https://github.com/BigB-904/trading-terminal-javafx" target="_blank" rel="noopener">Code on GitHub</a>
         </div>
       </article>
+      <article class="card wide flip">
+        <img src="img/study-os.png" alt="Study OS command dashboard: daily tasks, subject outline progress and an upcoming exam radar" width="1280" height="760" loading="lazy">
+        <div class="card-body">
+          <h3>Study OS</h3>
+          <p class="stack">Java · JavaFX · H2 / Oracle · HikariCP</p>
+          <p>Desktop study planner from a team Software Design and Analysis project: subjects and instructors, daily tasks, syllabus progress, exam countdowns, a calendar and one-click study workspaces.</p>
+          <ul>
+            <li>Strict three-layer architecture (UI, business logic, persistence) with GRASP and GoF patterns: Singleton connection pool, Factory Method, Strategy, Adapter and Observer.</li>
+            <li>Embedded H2 in Oracle mode or an external Oracle database, AES-GCM encrypted settings, and a simulated Google Classroom sync with rate-limit retries.</li>
+          </ul>
+          <a class="more" href="https://github.com/BigB-904/study-os" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
       <article class="card">
         <h3>RACE Reading Comprehension</h3>
         <p class="stack">Python · scikit-learn · Streamlit</p>
@@ -322,7 +337,8 @@ img { max-width: 100%; height: auto; }
       <div class="skill-row"><p class="eyebrow">Languages</p><div class="chips"><span>C</span><span>C++17</span><span>Java</span><span>Python</span><span>Kotlin</span><span>JavaScript</span><span>SQL</span><span>HTML/CSS</span></div></div>
       <div class="skill-row"><p class="eyebrow">Systems and parallel</p><div class="chips"><span>Linux</span><span>POSIX IPC</span><span>pthreads</span><span>signals</span><span>OpenMP</span><span>MPI</span><span>OpenCL</span></div></div>
       <div class="skill-row"><p class="eyebrow">Machine learning</p><div class="chips"><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>NLTK</span><span>Streamlit</span></div></div>
-      <div class="skill-row"><p class="eyebrow">Web and mobile</p><div class="chips"><span>Node.js</span><span>Express</span><span>SQL Server</span><span>JWT</span><span>Android SDK</span><span>Espresso</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Web and mobile</p><div class="chips"><span>Node.js</span><span>Express</span><span>JWT</span><span>Android SDK</span><span>Espresso</span></div></div>
+      <div class="skill-row"><p class="eyebrow">Databases</p><div class="chips"><span>SQL Server</span><span>Oracle</span><span>H2</span><span>JDBC</span><span>HikariCP</span></div></div>
       <div class="skill-row"><p class="eyebrow">Tools</p><div class="chips"><span>Git</span><span>Maven</span><span>Make</span><span>CMake</span><span>JavaFX</span><span>SFML</span><span>pytest</span><span>AddressSanitizer</span></div></div>
     </div>
   </section>
